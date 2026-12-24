@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Ball Fight</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">REAL-TIME ARENA SIMULATOR</p><h1>BALL FIGHT</h1></div>
+      <div class="version">PROJECT v0.1.0</div>
+    </header>
+    <section class="game-layout">
+      <div class="arena-panel">
+        <div class="arena-heading"><div><span class="live-dot"></span><strong id="mode-label">1대1 대전</strong></div><span class="arena-size">10 × 10 ARENA</span></div>
+        <div class="canvas-wrap"><canvas id="arena" width="600" height="600" aria-label="10 곱하기 10 볼파이트 경기장"></canvas></div>
+        <div class="arena-footer"><span id="status">대기 중</span><span>고정 카메라 · 전체 경기장 표시</span></div>
+      </div>
+      <aside class="side-panel">
+        <section class="control-card"><h2>게임 모드</h2><div class="mode-buttons"><button class="mode-button active" data-mode="duel">1대1</button><button class="mode-button" data-mode="team">팀 대전</button><button class="mode-button" data-mode="boss">보스</button></div><div class="mode-description" id="mode-description">캐릭터 두 명이 서로 대결합니다.</div></section>
+        <section class="control-card"><h2>전투 설정</h2><label class="field-label" for="team-count">팀당 캐릭터 수 <strong id="team-count-value">3</strong></label><input id="team-count" type="range" min="2" max="6" value="3"><label class="field-label" for="boss-hp">보스 체력 <strong id="boss-hp-value">1000</strong></label><input id="boss-hp" type="range" min="500" max="3000" step="100" value="1000"><div class="stats"><div><span>남은 캐릭터</span><strong id="alive-count">0</strong></div><div><span>경과 시간</span><strong id="elapsed">00:00</strong></div></div><button id="start-button" class="primary-button">전투 시작</button><button id="reset-button" class="secondary-button">초기화</button></section>
+        <section class="control-card legend-card"><h2>캐릭터 현황</h2><div id="roster" class="roster"><p class="muted">전투를 시작하면 표시됩니다.</p></div></section>
+      </aside>
+    </section>
+    <footer class="footer-note">BALL FIGHT · 10×10 · 원형 캐릭터 지름 1칸</footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

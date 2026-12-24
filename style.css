@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root { color-scheme: dark; --bg:#0b101a; --panel:#151d2b; --line:#29364a; --text:#edf3ff; --muted:#8e9bb0; --accent:#67e8c2; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 20% 0%,#18243a 0%,var(--bg) 55%); color:var(--text); font-family:Inter,'Noto Sans KR',sans-serif; }
+.app { width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:28px 0 22px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.eyebrow { color:var(--accent); font-size:10px; letter-spacing:2.2px; font-weight:800; margin:0 0 5px; }
+h1 { font-size:clamp(26px,4vw,38px); letter-spacing:2px; margin:0; }
+.version,.arena-size { color:var(--muted); font-size:11px; letter-spacing:1px; }
+.game-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:start; }
+.arena-panel,.control-card { background:rgba(21,29,43,.94); border:1px solid var(--line); border-radius:16px; }
+.arena-panel { padding:16px; }
+.arena-heading,.arena-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.arena-heading { margin:1px 1px 14px; font-size:13px; }
+.live-dot { display:inline-block; width:7px; height:7px; background:var(--accent); border-radius:50%; margin-right:8px; box-shadow:0 0 12px var(--accent); }
+.canvas-wrap { width:100%; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#0a1220; }
+canvas { display:block; width:100%; height:100%; }
+.arena-footer { padding:12px 2px 0; color:var(--muted); font-size:11px; }
+#status { color:var(--accent); }
+.side-panel { display:grid; gap:14px; }
+.control-card { padding:16px; }
+h2 { font-size:13px; margin:0 0 13px; letter-spacing:.2px; }
+.mode-buttons { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+button { font:inherit; cursor:pointer; border:0; }
+.mode-button,.secondary-button { background:#202b3d; color:#c6d1e1; border:1px solid #34435a; border-radius:8px; padding:10px 5px; font-size:12px; }
+.mode-button.active { background:#173c3a; border-color:#3d9d87; color:#9bf5d8; }
+.mode-description { min-height:34px; color:var(--muted); font-size:11px; line-height:1.5; margin-top:11px; }
+.field-label { display:flex; justify-content:space-between; color:#c4cede; font-size:11px; margin:14px 0 8px; }
+.field-label strong { color:var(--accent); }
+input[type=range] { width:100%; accent-color:var(--accent); }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:17px 0 13px; }
+.stats div { background:#101827; border:1px solid #263247; border-radius:9px; padding:10px; }
+.stats span { display:block; color:var(--muted); font-size:10px; margin-bottom:5px; }
+.stats strong { font-size:17px; font-variant-numeric:tabular-nums; }
+.primary-button,.secondary-button { width:100%; padding:12px; border-radius:9px; font-weight:700; font-size:12px; }
+.primary-button { background:var(--accent); color:#08221d; margin-bottom:8px; }
+.secondary-button { background:#202b3d; }
+.roster { display:grid; gap:8px; }
+.roster-row { display:flex; justify-content:space-between; align-items:center; font-size:11px; }
+.roster-name { display:flex; align-items:center; gap:8px; }
+.swatch { width:9px; height:9px; border-radius:50%; }
+.hp-track { width:75px; height:5px; background:#303b4d; border-radius:5px; overflow:hidden; }
+.hp-fill { height:100%; background:var(--accent); }
+.muted { color:var(--muted); font-size:11px; margin:0; }
+.footer-note { text-align:center; color:#66748a; font-size:10px; letter-spacing:.6px; padding-top:18px; }
+@media (max-width:800px) { .game-layout { grid-template-columns:1fr; } .side-panel { grid-template-columns:1fr 1fr; } .legend-card { grid-column:1/-1; } }
+@media (max-width:520px) { .app { width:calc(100% - 18px); padding-top:17px; } .arena-panel { padding:9px; } .side-panel { grid-template-columns:1fr; } .legend-card { grid-column:auto; } .version { font-size:9px; } }

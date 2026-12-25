@@ -1,4 +1,4 @@
-import { ARENA_SIZE } from './constants.js';
+import { ARENA_SIZE } from './constants.js?v=0.1.4';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 

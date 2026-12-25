@@ -1,4 +1,4 @@
-import { ARENA_SIZE } from './constants.js';
+import { ARENA_SIZE } from './constants.js?v=0.1.4';
 export class Renderer {
   constructor(canvas) { this.canvas = canvas; this.ctx = canvas.getContext('2d'); }
   draw(characters) {

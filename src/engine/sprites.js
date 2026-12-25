@@ -108,7 +108,7 @@ function mintMilk(ctx,side,level,tilt) {
   ctx.lineTo(7,2);ctx.closePath();
   fill(ctx,'#e9fffc',dark,1.9);
   ctx.save();ctx.clip();
-  // Counter-rotate the milk surface so that it stays level as the hand lifts.
+  // Counter-rotate the 민초 소주 surface so that it stays level as the hand lifts.
   ctx.save();ctx.translate(0,39);ctx.rotate(tilt);
   const span=34*Math.abs(Math.cos(tilt))+14*Math.abs(Math.sin(tilt));
   const top=span*(1-2*level);

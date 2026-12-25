@@ -1,5 +1,5 @@
 import { ARENA_SIZE } from './constants.js?v=0.1.9';
-import { trainArt, track } from './train-art.js?v=0.1.11';
+import { trainArt, track } from './train-art.js?v=0.1.10';
 import { box, oval, path, sat, smooth, TAU } from './paint.js?v=0.1.9';
 import { soldier, punch, drink } from './sprites.js?v=0.1.10';
 
@@ -54,10 +54,7 @@ export class Renderer {
       path(ctx,[0,i*60,size,i*60],null,'#1e293b24',1);
     }
     for(const e of effects)if(e.kind==='track')track(ctx,1-smooth(e.age/e.duration));
-    for(const tr of combat?.trains??[]){
-      const owner=characters.find(c=>c.team===tr.team && c.id==='yoon-seokyeol');
-      trainArt(ctx,tr,owner?.portraitImage);
-    }
+    for(const tr of combat?.trains??[])trainArt(ctx,tr);
     for(const c of characters)if(c.alive)drawBall(ctx,c);
     for(const p of combat?.shots??[]){
       const x=p.x*60,y=p.y*60;

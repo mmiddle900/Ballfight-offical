@@ -13,7 +13,7 @@ h1 { font-size:clamp(26px,4vw,38px); letter-spacing:2px; margin:0; }
 .arena-heading,.arena-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; }
 .arena-heading { margin:1px 1px 14px; font-size:13px; }
 .live-dot { display:inline-block; width:7px; height:7px; background:var(--accent); border-radius:50%; margin-right:8px; box-shadow:0 0 12px var(--accent); }
-.canvas-wrap { width:100%; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#0a1220; }
+.canvas-wrap { width:100%; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#fff; }
 canvas { display:block; width:100%; height:100%; }
 .arena-footer { padding:12px 2px 0; color:var(--muted); font-size:11px; }
 #status { color:var(--accent); }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Combat } from '../src/engine/combat.js';
 import { Character } from '../src/characters/character.js';
 import { createDuel } from '../src/modes/duel.js';
+import { ARRIVE, LEAVE, END, HALF, ROUTE, exitPosition } from '../src/engine/train.js';
 const step=1/120, close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' != '+b);
 test('punch cooldown, range, damage, knockback and train trigger',()=>{
  const cs=createDuel(),[y,r]=cs,c=new Combat();y.x=2;y.y=5;r.x=4;r.y=5;
@@ -10,17 +11,55 @@ test('punch cooldown, range, damage, knockback and train trigger',()=>{
  c.update(cs,.1);assert.equal(r.hp,1700);assert.equal(y.hits,1);assert.ok(r.knockback);
  r.update(.05);close(r.x,7);r.update(.1);close(r.x,9.5);assert.equal(r.knockback,null);close(Math.hypot(r.vx,r.vy),8);
  r.x=4;c.update(cs,8);assert.equal(r.hp,1400);
- r.x=4;c.update(cs,8);assert.equal(y.hits,0);assert.ok(c.trains.length||cs.some(x=>x.isSupport));
+ r.x=4;c.update(cs,8);assert.equal(y.hits,0);assert.equal(c.trains.length,1);assert.equal(c.trains[0].phase,'warning');close(c.trains[0].age,0);
 });
 test('five second heal caps at maximum',()=>{
  const cs=createDuel(),[y,r]=cs,c=new Combat();y.damage(70);r.x=9;r.y=9;c.update(cs,4.9);assert.equal(y.hp,30);c.update(cs,.1);assert.equal(y.hp,80);c.update(cs,5);assert.equal(y.hp,100);
 });
-test('train diagonal speed, one hit, six support units',()=>{
- const cs=createDuel(),[y,r]=cs,c=new Combat();r.x=5;r.y=5;c.train(y);
- c.update(cs,step);close(c.trains[0].s,-1.2+35*step);
- for(let i=0;i<70;i++)c.update(cs,step);
- assert.equal(cs.filter(x=>x.isSupport).length,6);assert.equal(r.hp,1750);assert.equal(c.trains.length,0);assert.ok(r.knockback);
- for(const a of cs.filter(x=>x.isSupport)){assert.equal(a.hp,100);close(Math.hypot(a.vx,a.vy),8);}
+test('one second of warning, then 35 tiles/s and one moving hit',()=>{
+ const cs=createDuel(),[y,r]=cs,c=new Combat();r.x=8;r.y=2;c.train(y);
+ const tr=c.trains[0];
+ for(let i=0;i<119;i++)c.update(cs,step);
+ assert.equal(tr.phase,'warning');close(tr.s,-HALF);assert.equal(r.hp,2000);
+ c.update(cs,step);close(tr.s,-HALF);assert.equal(tr.phase,'incoming');
+ c.update(cs,step);close(tr.s,-HALF+35*step);
+ c.update(cs,ARRIVE-1-step);
+ assert.equal(tr.phase,'stopped');close(tr.s,ROUTE/2);assert.equal(r.hp,1750);
+ assert.ok(r.knockback);assert.equal(tr.spawned,0);
+});
+test('stationary for three seconds, one unit per door, then exit on the same diagonal',()=>{
+ const cs=createDuel(),[y,r]=cs,c=new Combat();c.train(y);
+ r.x=9;r.y=9;y.punchTimer=99;
+ c.update(cs,ARRIVE);const tr=c.trains[0];
+ r.x=5;r.y=5;
+ for(let i=0;i<6;i++){
+   c.update(cs,.39);assert.equal(tr.spawned,i);
+   c.update(cs,.01);assert.equal(tr.spawned,i+1);
+   const guard=cs.at(-1),pos=exitPosition(i,1);
+   close(guard.x,pos.x);close(guard.y,pos.y);
+   assert.ok(guard.isSupport);assert.equal(guard.hp,100);
+   close(Math.hypot(guard.vx,guard.vy),8);
+   guard.fireTimer=50;
+   if(i<5)c.update(cs,.1);
+ }
+ c.update(cs,.099);assert.equal(tr.phase,'stopped');close(tr.s,ROUTE/2);
+ assert.equal(r.hp,2000);assert.equal(cs.length,8);
+ c.update(cs,.001);close(tr.age,LEAVE);assert.equal(tr.phase,'outgoing');
+ c.update(cs,step);close(tr.s,ROUTE/2+35*step);assert.equal(r.hp,1750);
+ c.update(cs,END-LEAVE);assert.equal(c.trains.length,0);
+ assert.equal(r.hp,1750);assert.equal(cs.length,8);
+});
+test('no second train hit on departure, no friendly fire',()=>{
+ const cs=createDuel(),[y,r]=cs,c=new Combat();
+ y.x=4;y.y=6;r.x=6;r.y=4;c.train(y);
+ c.update(cs,END+.01);
+ assert.equal(r.hp,1750);assert.equal(y.hp,100);assert.equal(c.trains.length,0);
+});
+test('drink follows the caster even when health is full and expires cleanly',()=>{
+ const cs=createDuel(),[y]=cs,c=new Combat();c.update(cs,5);
+ const fx=c.effects.find(e=>e.kind==='heal');
+ assert.equal(fx.actor,y);assert.equal(fx.amount,0);
+ c.ageEffects(fx.duration);assert.equal(c.effects.length,0);
 });
 test('support fire interval and projectile crossing support before regular target',()=>{
  const c=new Combat(),s=new Character({id:'s',team:1,x:1,y:5}),a=new Character({id:'a',team:2,x:3,y:5}),b=new Character({id:'b',team:2,x:5,y:5});s.isSupport=a.isSupport=true;

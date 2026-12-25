@@ -1,4 +1,4 @@
-import { Character } from '../characters/character.js?v=0.1.7';
+import { Character } from '../characters/character.js?v=0.1.8';
 export function createBoss(hp) {
   return [
     new Character({ id:'hero-a', name:'도전자 A', team:1, x:2, y:4, color:'#67e8c2', hp:100 }),

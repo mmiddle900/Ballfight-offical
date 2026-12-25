@@ -1,4 +1,4 @@
-import { Character } from '../characters/character.js?v=0.1.6';
+import { Character } from '../characters/character.js?v=0.1.7';
 export function createTeam(count) {
   const result = [];
   for (let i=0;i<count;i++) {

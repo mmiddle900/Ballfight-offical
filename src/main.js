@@ -1,14 +1,15 @@
-import { Renderer } from './engine/renderer.js?v=0.1.6';
-import { resolveWallAndMovement } from './engine/physics.js?v=0.1.6';
-import { resolveCharacterCollisions } from './engine/collision.js?v=0.1.6';
-import { FIXED_STEP } from './engine/constants.js?v=0.1.6';
-import { createDuel } from './modes/duel.js?v=0.1.6';
-import { createTeam } from './modes/team.js?v=0.1.6';
-import { createBoss } from './modes/boss.js?v=0.1.6';
-import { bindMenu } from './ui/menu.js?v=0.1.6';
+import { Combat } from './engine/combat.js?v=0.1.7';
+import { Renderer } from './engine/renderer.js?v=0.1.7';
+import { resolveWallAndMovement } from './engine/physics.js?v=0.1.7';
+import { resolveCharacterCollisions } from './engine/collision.js?v=0.1.7';
+import { FIXED_STEP } from './engine/constants.js?v=0.1.7';
+import { createDuel } from './modes/duel.js?v=0.1.7';
+import { createTeam } from './modes/team.js?v=0.1.7';
+import { createBoss } from './modes/boss.js?v=0.1.7';
+import { bindMenu } from './ui/menu.js?v=0.1.7';
 const canvas = document.querySelector('#arena');
 const renderer = new Renderer(canvas);
-const state = { mode:'duel', characters:[], running:false, finished:false, last:0, elapsed:0, accumulator:0, raf:0 };
+const state = { mode:'duel', characters:[], combat:new Combat(), running:false, finished:false, last:0, elapsed:0, accumulator:0, raf:0 };
 const descriptions = { duel:'캐릭터 두 명이 서로 대결합니다.', team:'여러 캐릭터가 두 팀으로 나뉘어 경기합니다.', boss:'두 명의 도전자가 강력한 보스와 맞섭니다.' };
 const labels = { duel:'1대1 대전', team:'다수 대 다수', boss:'보스 모드' };
 const $ = selector => document.querySelector(selector);
@@ -33,11 +34,11 @@ function setMode(mode) {
   reset();
 }
 function reset() {
-  stop(); state.characters = makeCharacters(); state.elapsed = 0; state.accumulator = 0; state.finished = false;
+  stop(); state.characters = makeCharacters(); state.combat=new Combat(); state.elapsed = 0; state.accumulator = 0; state.finished = false;
   for (const c of state.characters) {
-    c.portraitImage?.addEventListener('load', () => { if (!state.running) renderer.draw(state.characters); }, { once:true });
+    c.portraitImage?.addEventListener('load', () => { if (!state.running) renderer.draw(state.characters,state.combat); }, { once:true });
   }
-  $('#status').textContent = '준비 완료'; updateHud(); renderer.draw(state.characters);
+  $('#status').textContent = '준비 완료'; updateHud(); renderer.draw(state.characters,state.combat);
 }
 function start() {
   if (state.running) return;
@@ -60,6 +61,7 @@ function tick(now) {
     state.elapsed += FIXED_STEP;
     resolveWallAndMovement(state.characters, FIXED_STEP);
     resolveCharacterCollisions(state.characters);
+    state.combat.update(state.characters,FIXED_STEP);
     const livingTeams = new Set(state.characters.filter(c => c.alive).map(c => c.team));
     if (livingTeams.size <= 1) {
       stop(); state.finished = true;
@@ -67,7 +69,7 @@ function tick(now) {
       break;
     }
   }
-  renderer.draw(state.characters); updateHud();
+  renderer.draw(state.characters,state.combat); updateHud();
   if (state.running) state.raf = requestAnimationFrame(tick);
 }
 document.addEventListener('visibilitychange', () => { state.last = performance.now(); state.accumulator = 0; });
@@ -76,7 +78,7 @@ function updateHud() {
   $('#alive-count').textContent = `${alive.length} / ${state.characters.length}`;
   const sec = Math.floor(state.elapsed + 1e-9);
   $('#elapsed').textContent = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
-  const roster = state.characters.map(c => `<div class="roster-row"><span class="roster-name"><i class="swatch" style="background:${c.color}"></i>${c.name}</span><span class="hp-track" title="${c.hp} / ${c.maxHp}"><i class="hp-fill" style="display:block;width:${Math.max(0,c.hp/c.maxHp*100)}%"></i></span></div>`).join('');
+  const roster = state.characters.map(c => `<div class="roster-row"><span class="roster-name"><i class="swatch" style="background:${c.color}"></i>${c.name}${c.id==='yoon-seokyeol'?' · '+(c.hits??0)+'/3':''}</span><span class="hp-track" title="${c.hp} / ${c.maxHp}"><i class="hp-fill" style="display:block;width:${Math.max(0,c.hp/c.maxHp*100)}%"></i></span></div>`).join('');
   if ($('#roster').innerHTML !== roster) $('#roster').innerHTML = roster;
 }
 bindMenu({ selectMode:setMode, start, reset, settingsChanged:mode => { if (!state.running && state.mode === mode) reset(); } });

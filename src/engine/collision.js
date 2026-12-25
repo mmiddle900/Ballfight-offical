@@ -1,4 +1,4 @@
-import { ARENA_SIZE } from './constants.js?v=0.1.6';
+import { ARENA_SIZE } from './constants.js?v=0.1.7';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -42,7 +42,7 @@ export function resolveCharacterCollisions(characters) {
         moveInside(b, nx * rest, ny * rest);
       }
       const relative = rvx * nx + rvy * ny;
-      if (relative > 1e-9) {
+      if (relative > 1e-9 && !a.knockback && !b.knockback) {
         a.vx -= relative * nx; a.vy -= relative * ny;
         b.vx += relative * nx; b.vy += relative * ny;
         keepSpeed(a, -nx, -ny); keepSpeed(b, nx, ny);

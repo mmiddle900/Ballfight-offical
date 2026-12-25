@@ -1,6 +1,10 @@
 export class Character {
-  constructor({ id, name, team, x, y, color, hp = 100, radius = 0.5, speed = 2.4, isBoss = false }) {
-    Object.assign(this, { id, name, team, x, y, color, hp, maxHp: hp, radius, speed, isBoss });
+  constructor({ id, name, team, x, y, color, hp = 100, radius = 0.5, speed = 2.4, isBoss = false, portrait = null }) {
+    Object.assign(this, { id, name, team, x, y, color, hp, maxHp: hp, radius, speed, isBoss, portrait });
+    if (portrait) {
+      this.portraitImage = new Image();
+      this.portraitImage.src = portrait;
+    }
     const angle = Math.random() * Math.PI * 2;
     this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed; this.alive = true;
   }

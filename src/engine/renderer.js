@@ -11,9 +11,20 @@ export class Renderer {
     for (const c of characters) {
       if (!c.alive) continue;
       const x = c.x * cell, y = c.y * cell, r = c.radius * cell;
-      ctx.save(); ctx.shadowColor = c.color; ctx.shadowBlur = c.isBoss ? 22 : 12;
-      ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+      ctx.save();
+      ctx.shadowColor = c.color; ctx.shadowBlur = c.isBoss ? 22 : 12;
+      if (c.portraitImage?.complete && c.portraitImage.naturalWidth > 0) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+        const img = c.portraitImage, scale = Math.max((2*r)/img.naturalWidth, (2*r)/img.naturalHeight);
+        const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+        ctx.drawImage(img, x-w/2, y-h/2, w, h);
+        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(x, y, r-1, 0, Math.PI*2); ctx.stroke();
+      } else {
+        ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.stroke();
+      }
+      ctx.restore();
       if (c.isBoss) { ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('BOSS', x, y + 4); }
       const barW = c.isBoss ? 52 : 28, barY = y - r - 9;
       ctx.fillStyle = '#263449'; ctx.fillRect(x - barW/2, barY, barW, 4);

@@ -11,7 +11,7 @@
   <main class="app">
     <header class="topbar">
       <div><p class="eyebrow">REAL-TIME ARENA SIMULATOR</p><h1>BALL FIGHT</h1></div>
-      <div class="version">PROJECT v0.1.0</div>
+      <div class="version">PROJECT v0.1.1</div>
     </header>
     <section class="game-layout">
       <div class="arena-panel">
@@ -20,6 +20,14 @@
         <div class="arena-footer"><span id="status">대기 중</span><span>고정 카메라 · 전체 경기장 표시</span></div>
       </div>
       <aside class="side-panel">
+        <section class="control-card character-select">
+          <h2>캐릭터 선택</h2>
+          <div class="character-card selected" aria-label="윤석열 캐릭터">
+            <img src="./assets/yoon-seokyeol.webp" alt="윤석열 캐릭터 초상" />
+            <div class="character-card-info"><strong>윤석열</strong><span>신규 캐릭터 · 전투 볼 적용</span></div>
+            <span class="selected-mark">선택됨</span>
+          </div>
+        </section>
         <section class="control-card"><h2>게임 모드</h2><div class="mode-buttons"><button class="mode-button active" data-mode="duel">1대1</button><button class="mode-button" data-mode="team">팀 대전</button><button class="mode-button" data-mode="boss">보스</button></div><div class="mode-description" id="mode-description">캐릭터 두 명이 서로 대결합니다.</div></section>
         <section class="control-card"><h2>전투 설정</h2><label class="field-label" for="team-count">팀당 캐릭터 수 <strong id="team-count-value">3</strong></label><input id="team-count" type="range" min="2" max="6" value="3"><label class="field-label" for="boss-hp">보스 체력 <strong id="boss-hp-value">1000</strong></label><input id="boss-hp" type="range" min="500" max="3000" step="100" value="1000"><div class="stats"><div><span>남은 캐릭터</span><strong id="alive-count">0</strong></div><div><span>경과 시간</span><strong id="elapsed">00:00</strong></div></div><button id="start-button" class="primary-button">전투 시작</button><button id="reset-button" class="secondary-button">초기화</button></section>
         <section class="control-card legend-card"><h2>캐릭터 현황</h2><div id="roster" class="roster"><p class="muted">전투를 시작하면 표시됩니다.</p></div></section>

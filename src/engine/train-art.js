@@ -2,7 +2,7 @@ import { SUPPORT_RADIUS } from './constants.js?v=0.1.9';
 import { CARS, ARRIVE, PITCH, HALF, WAIT, ROUTE, carOffset, doorSide,
          onRoute, exitPosition, boardingStep } from './train.js?v=0.1.9';
 import { oval,box,path,shade,fill,smooth,sat,burst } from './paint.js?v=0.1.9';
-import { soldier } from './sprites.js?v=0.1.9';
+import { soldier } from './sprites.js?v=0.1.10';
 
 const ink='#10263d', navy='#193f64', cream='#fffbec', trim='#f65431';
 const halfCar=PITCH*30-2.4;

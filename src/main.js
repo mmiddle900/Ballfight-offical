@@ -1,5 +1,5 @@
-import { Combat } from './engine/combat.js?v=0.1.9';
-import { Renderer } from './engine/renderer.js?v=0.1.9';
+import { Combat } from './engine/combat.js?v=0.1.10';
+import { Renderer } from './engine/renderer.js?v=0.1.10';
 import { resolveWallAndMovement } from './engine/physics.js?v=0.1.9';
 import { resolveCharacterCollisions } from './engine/collision.js?v=0.1.9';
 import { FIXED_STEP } from './engine/constants.js?v=0.1.9';

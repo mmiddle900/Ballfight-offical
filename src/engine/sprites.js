@@ -96,61 +96,97 @@ export function punch(ctx,e) {
   ctx.restore();
 }
 
-function mintDrink(ctx,level) {
-  const dark='#104b53', choco='#62362d';
-  // The bent straw pivots at the portrait. The drink is a mint chocolate milk.
-  path(ctx,[0,0,14,-4,29,4,30,14],null,dark,5.5);
-  path(ctx,[0,0,14,-4,29,4,30,14],null,'#e6fffc',2.8);
-  ctx.translate(30,3);
-  ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(-8,10);
-  ctx.bezierCurveTo(-8,15,-15,16,-15,23);
-  ctx.lineTo(-15,47);ctx.quadraticCurveTo(-15,51,-10,51);
-  ctx.lineTo(10,51);ctx.quadraticCurveTo(15,51,15,47);
-  ctx.lineTo(15,23);ctx.bezierCurveTo(15,16,8,15,8,10);
-  ctx.lineTo(8,4);ctx.closePath();
-  fill(ctx,'#ddfaf7',dark,2);
+// The open rim is the local origin. All sizes use the renderer's 60-unit tile.
+function mintMilk(ctx,side,level,tilt) {
+  const dark='#105861', cocoa='#623524';
+  // Clear, rounded dairy bottle with a white wrap and a mint collar.
+  ctx.beginPath();ctx.moveTo(-7,2);ctx.lineTo(-7,14);
+  ctx.bezierCurveTo(-7,21,-15,22,-15,31);
+  ctx.lineTo(-15,66);ctx.quadraticCurveTo(-15,73,-9,73);
+  ctx.lineTo(9,73);ctx.quadraticCurveTo(15,73,15,66);
+  ctx.lineTo(15,31);ctx.bezierCurveTo(15,22,7,21,7,14);
+  ctx.lineTo(7,2);ctx.closePath();
+  fill(ctx,'#e9fffc',dark,1.9);
   ctx.save();ctx.clip();
-  const top=11+29*(1-level);
-  box(ctx,-15,top,30,52-top,0,shade(ctx,top,51,'#a4f0e3','#6ddaca','#47b6b2'));
-  oval(ctx,0,top,15,1.7,'#c9fff4');
-  path(ctx,[-11,20,-12,47,-8,47,-8,18],'#ffffff7d');
-  path(ctx,[9,20,11,48,15,48,15,21],'#12647747');
-  box(ctx,-15,23,30,20,0,'#fffefa');
-  box(ctx,-15,40,30,3,0,'#19b8ad');
+  // Counter-rotate the milk surface so that it stays level as the hand lifts.
+  ctx.save();ctx.translate(0,39);ctx.rotate(tilt);
+  const span=34*Math.abs(Math.cos(tilt))+14*Math.abs(Math.sin(tilt));
+  const top=span*(1-2*level);
+  box(ctx,-60,top,120,100,0,shade(ctx,top,top+45,'#a8f3e2','#58d6c4','#35b6ae'));
+  box(ctx,-60,top,120,2,0,'#faffee');
   ctx.restore();
-  box(ctx,-10,1,20,6,2,'#17b9b5',dark,1.5);
-  for(let i=-7;i<=7;i+=3)box(ctx,i,2,1.2,3.5,.5,'#83eee4');
-  box(ctx,-8,7,16,5,1,'#ffffff');
-  // Chocolate squares, leaf and a healing cross on the white label.
-  ctx.save();ctx.translate(-3,33);ctx.rotate(-.25);
-  box(ctx,-8,-6,15,12,2,choco);
-  for(let j=0;j<2;j++)for(let i=0;i<2;i++)
-    box(ctx,-6.7+i*6.6,-4.8+j*5.2,5.5,4.3,1,'#9f5e42');
+  box(ctx,-15,30,30,32,0,'#fffcf0');
+  for(const y of [30,59])box(ctx,-15,y,30,3,0,'#10aaa5');
+  for(let x=-10;x<14;x+=8)oval(ctx,x,59,4,1.7,'#fffcf0');
+  path(ctx,[9,20,12,72,16,72,16,20],'#04595726');
+  path(ctx,[-10,23,-13,66,-10,69,-8,23],'#ffffff80');
+  box(ctx,-5,5,2,12,1,'#fff');
+  oval(ctx,0,70,12,1.5,'#125f6940');
   ctx.restore();
-  oval(ctx,2,27,3,4,'#1aaa79',dark,.9);
-  oval(ctx,6,29,4,2,'#8ade74',dark,.9);
-  box(ctx,3,32,9,3,1,'#028c86');box(ctx,6,29,3,9,1,'#028c86');
-  box(ctx,11,27,9,15,4,skin,'#864839',1.5);
-  path(ctx,[12,32,18,32,12,32,12,37,18,37],null,'#be7458',1.3);
+
+  // Keep the lettering readable in either hand.
+  ctx.save();ctx.translate(0,46);ctx.rotate(Math.PI/2);ctx.scale(side,1);
+  ctx.fillStyle=dark;ctx.font='900 10px sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('MILK',0,-4,24);
+  ctx.save();ctx.translate(-4,7);ctx.rotate(-.3);
+  box(ctx,-4,-3,9,6,1,cocoa);
+  box(ctx,-3,-2,3,3,.6,'#b97751');box(ctx,1,-2,3,3,.6,'#b97751');
+  ctx.restore();
+  oval(ctx,4,6,2.2,3.6,'#04a678');oval(ctx,7,8,3.3,1.9,'#87cb55');
+  ctx.restore();
+
+  // Rolled lip and neck ring, with no straw or cap over the opening.
+  box(ctx,-8,6,16,4,1.7,'#2fc9ba',dark,1);
+  box(ctx,-8.4,0,16.8,4,1.9,'#a5f1e6',dark,1.5);
+  oval(ctx,0,.3,6.6,1.15,'#16545c');
+  path(ctx,[-5,2,-1,2],null,'#fff',1.2);
+
+  // Sleeve, curled fingers and thumb move together with the bottle.
+  ctx.save();ctx.translate(-13,50);ctx.rotate(.26);
+  box(ctx,-11,-6,16,20,4,'#233e60',ink,1.6);
+  box(ctx,-7,-6,7,20,2,'#fffdf1',ink,1.2);
+  box(ctx,-3,-8,9,22,4,skin,'#884331',1.6);
+  for(let j=0;j<3;j++)box(ctx,0,-4+j*5,9-j,5,2.4,skin,'#914933',1);
+  box(ctx,0,-9,11,6,3,'#ffe1b3','#914933',1.1);
+  ctx.restore();
+}
+
+export function milkPose(e) {
+  const t=sat(e.age/e.duration), c=e.actor;
+  const lift=smooth(t/.23)*(1-smooth((t-.75)/.25));
+  const pour=smooth((t-.2)/.14)*(1-smooth((t-.67)/.1));
+  const pulse=.5-.5*Math.cos(TAU*2*sat((t-.32)/.36));
+  // The uploaded 850 x 1034 portrait is center-cropped to a 60 x 60 ball.
+  const mouthX=c.x*60-1.8, mouthY=c.y*60-3.4;
+  const room=e.side===1?600-mouthX:mouthX;
+  const x=mouthX+e.side*Math.max(0,Math.min(31,room-82))*(1-lift);
+  const y=mouthY+Math.min(12,570-mouthY)*(1-lift);
+  const angle=.12+lift*.89+pour*(.59+.16*pulse);
+  const low=smooth((y-492)/75), high=smooth((72-y)/46);
+  const tilt=angle+(Math.PI/2-angle)*low-high*.26*pour;
+  const level=.92-.3*smooth((t-.31)/.16)-.32*smooth((t-.51)/.16);
+  return {x,y,tilt,level};
 }
 
 export function drink(ctx,e) {
   const c=e.actor;
   if(!c.alive)return;
   const t=sat(e.age/e.duration);
-  const lift=smooth(t/.23)*(1-smooth((t-.73)/.27));
-  const sip=(1-Math.cos(sat((t-.24)/.48)*Math.PI*4))*.5;
-  const side=c.x<1.5?1:c.x>8.5?-1:e.side;
-  const x=c.x*60,y=c.y*60;
-  // Keep the drink in frame near a wall without moving the character.
-  const tilt=.12-lift*(.35+.22*sip)-smooth((y-525)/46)*1.27;
+  const pose=milkPose(e);
   ctx.save();ctx.globalAlpha*=smooth(t/.11)*(1-smooth((t-.83)/.17));
-  ctx.translate(x-3,y-4);ctx.scale(side,1);
-  ctx.translate((1-lift)*24,(1-lift)*13+sip);
-  ctx.rotate(tilt);
-  ctx.scale(1.12,1.12);
-  mintDrink(ctx,1-smooth((t-.25)/.48));ctx.restore();
-  ctx.save();ctx.translate(x,y);
+  // Draw the bent sleeve behind the bottle and attach it to the cuff.
+  const sin=Math.sin(pose.tilt), cos=Math.cos(pose.tilt);
+  const wristX=pose.x+e.side*(54*sin-20*cos), wristY=pose.y+54*cos+20*sin;
+  const shoulderX=c.x*60+e.side*15, shoulderY=c.y*60+16;
+  const elbowX=(wristX+shoulderX)/2-e.side*5;
+  const elbowY=Math.min(591,Math.max(wristY,shoulderY)+13);
+  ctx.beginPath();ctx.moveTo(shoulderX,shoulderY);
+  ctx.quadraticCurveTo(elbowX,elbowY,wristX,wristY);
+  ctx.strokeStyle=ink;ctx.lineWidth=14;ctx.stroke();
+  ctx.strokeStyle='#334f75';ctx.lineWidth=10;ctx.stroke();
+  ctx.translate(pose.x,pose.y);ctx.scale(e.side,1);ctx.rotate(-pose.tilt);
+  mintMilk(ctx,e.side,pose.level,pose.tilt);ctx.restore();
+  ctx.save();ctx.translate(c.x*60,c.y*60);
   for(let i=0;i<5;i++){
     const p=sat((t-.18-i*.088)/.4);
     if(p<=0||p>=1)continue;

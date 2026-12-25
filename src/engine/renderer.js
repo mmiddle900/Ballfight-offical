@@ -1,7 +1,7 @@
 import { ARENA_SIZE } from './constants.js?v=0.1.9';
-import { trainArt, track } from './train-art.js?v=0.1.9';
+import { trainArt, track } from './train-art.js?v=0.1.10';
 import { box, oval, path, sat, smooth, TAU } from './paint.js?v=0.1.9';
-import { soldier, punch, drink } from './sprites.js?v=0.1.9';
+import { soldier, punch, drink } from './sprites.js?v=0.1.10';
 
 const size=60*ARENA_SIZE;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));

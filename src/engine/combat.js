@@ -14,7 +14,11 @@ export class Combat {
   damage(target,amount) {if(!target.alive)return;const old=target.hp;target.damage(amount);this.effect('damage',target.x,target.y,{text:'-'+(old-target.hp)});}
   train(c){this.trains.push(newTrain(c.team));}
   ageEffects(dt) {
-    for(const e of this.effects)e.age+=dt;
+    for(const e of this.effects){
+      e.age+=dt;
+      // Keep the chosen hand until the bottle would reach the side wall.
+      if(e.kind==='heal' && e.side*(e.actor.x-ARENA_SIZE/2)>ARENA_SIZE/2-1.8)e.side*=-1;
+    }
     this.effects=this.effects.filter(e=>e.age<e.duration);
   }
   update(characters,dt) {
@@ -26,7 +30,13 @@ export class Combat {
         c.punchTimer=Math.max(0,(c.punchTimer??8)-dt);
         c.healTimer=(c.healTimer??5)-dt;
         c.hits=c.hits??0;
-        if(c.healTimer<=1e-8){c.healTimer+=5;const old=c.hp;c.heal(50);this.effect('heal',c.x,c.y,{actor:c,amount:c.hp-old,duration:1.18,side:c.x>5?-1:1});}
+        if(c.healTimer<=1e-8){
+          c.healTimer+=5;
+          const old=c.hp;
+          c.heal(50);
+          const side=c.x+c.vx*.55>ARENA_SIZE/2?-1:1;
+          this.effect('heal',c.x,c.y,{actor:c,amount:c.hp-old,duration:1.45,side});
+        }
         const target=c.punchTimer<=1e-8?nearest(characters,c,3):null;
         if(target){
           c.punchTimer=8;

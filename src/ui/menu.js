@@ -3,6 +3,6 @@ export function bindMenu(callbacks) {
   document.querySelector('#start-button').addEventListener('click', callbacks.start);
   document.querySelector('#reset-button').addEventListener('click', callbacks.reset);
   const team = document.querySelector('#team-count'), boss = document.querySelector('#boss-hp');
-  team.addEventListener('input', () => document.querySelector('#team-count-value').textContent = team.value);
-  boss.addEventListener('input', () => document.querySelector('#boss-hp-value').textContent = boss.value);
+  team.addEventListener('input', () => { document.querySelector('#team-count-value').textContent = team.value; callbacks.settingsChanged('team'); });
+  boss.addEventListener('input', () => { document.querySelector('#boss-hp-value').textContent = boss.value; callbacks.settingsChanged('boss'); });
 }

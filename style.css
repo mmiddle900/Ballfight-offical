@@ -51,3 +51,4 @@ input[type=range] { width:100%; accent-color:var(--accent); }
 .footer-note { text-align:center; color:#66748a; font-size:10px; letter-spacing:.6px; padding-top:18px; }
 @media (max-width:800px) { .game-layout { grid-template-columns:1fr; } .side-panel { grid-template-columns:1fr 1fr; } .legend-card { grid-column:1/-1; } }
 @media (max-width:520px) { .app { width:calc(100% - 18px); padding-top:17px; } .arena-panel { padding:9px; } .side-panel { grid-template-columns:1fr; } .legend-card { grid-column:auto; } .version { font-size:9px; } }
+button:disabled { opacity:.55; cursor:default; }

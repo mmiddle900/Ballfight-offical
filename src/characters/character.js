@@ -1,7 +1,9 @@
+import { ARENA_SIZE, BALL_RADIUS, BASE_SPEED } from '../engine/constants.js';
+
 export class Character {
-  constructor({ id, name, team, x, y, color, hp = 100, radius = 0.5, speed = 2.4, isBoss = false, portrait = null }) {
+  constructor({ id, name, team, x, y, color, hp = 100, radius = BALL_RADIUS, speed = BASE_SPEED, isBoss = false, portrait = null }) {
     Object.assign(this, { id, name, team, x, y, color, hp, maxHp: hp, radius, speed, isBoss, portrait });
-    if (portrait) {
+    if (portrait && typeof Image !== 'undefined') {
       this.portraitImage = new Image();
       this.portraitImage.src = portrait;
     }
@@ -11,11 +13,15 @@ export class Character {
   update(dt) {
     if (!this.alive) return;
     this.x += this.vx * dt; this.y += this.vy * dt;
-    const min = this.radius, max = 10 - this.radius;
-    if (this.x < min) { this.x = min; this.vx = Math.abs(this.vx); }
-    if (this.x > max) { this.x = max; this.vx = -Math.abs(this.vx); }
-    if (this.y < min) { this.y = min; this.vy = Math.abs(this.vy); }
-    if (this.y > max) { this.y = max; this.vy = -Math.abs(this.vy); }
+    const min = this.radius, max = ARENA_SIZE - this.radius;
+    // Mirror overshoot, preserving travel distance and speed at the walls.
+    for (const [pos, vel] of [['x', 'vx'], ['y', 'vy']]) {
+      while (this[pos] < min || this[pos] > max) {
+        if (this[pos] < min) { this[pos] = 2 * min - this[pos]; this[vel] = Math.abs(this[vel]); }
+        if (this[pos] > max) { this[pos] = 2 * max - this[pos]; this[vel] = -Math.abs(this[vel]); }
+      }
+      if (this[pos] === min && this[vel] < 0 || this[pos] === max && this[vel] > 0) this[vel] *= -1;
+    }
   }
   damage(amount) { this.hp = Math.max(0, this.hp - amount); if (this.hp <= 0) this.alive = false; }
 }

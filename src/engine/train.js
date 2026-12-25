@@ -1,5 +1,5 @@
-import { ARENA_SIZE } from './constants.js?v=0.1.8';
-import { Character } from '../characters/character.js?v=0.1.8';
+import { ARENA_SIZE, SUPPORT_RADIUS, SUPPORT_SPEED } from './constants.js?v=0.1.9';
+import { Character } from '../characters/character.js?v=0.1.9';
 
 // Distances run along the diagonal, starting at the upper right corner.
 export const CARS = 6, PITCH = 1.32, HALF = CARS * PITCH / 2;
@@ -62,7 +62,7 @@ export function advanceTrain(tr, dt, combat, characters) {
   while (tr.spawned < CARS && to + EPS >= ARRIVE + (tr.spawned + .8) * SLOT) {
     const i = tr.spawned++, pos = exitPosition(i,1);
     const c = new Character({ id:'support-' + (++combat.serial), name:'계엄군 ' + (i+1),
-      team:tr.team, ...pos, color:'#648766', hp:100 });
+      team:tr.team, ...pos, color:'#323b4b', hp:100, radius:SUPPORT_RADIUS, speed:SUPPORT_SPEED });
     c.isSupport = true;
     c.fireTimer = .5;
     c.vx = c.vy = -doorSide(i) * unit * c.speed;

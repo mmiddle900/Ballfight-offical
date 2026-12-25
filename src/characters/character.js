@@ -1,4 +1,4 @@
-import { ARENA_SIZE, BALL_RADIUS, BASE_SPEED } from '../engine/constants.js?v=0.1.8';
+import { ARENA_SIZE, BALL_RADIUS, BASE_SPEED } from '../engine/constants.js?v=0.1.9';
 
 export class Character {
   constructor({ id, name, team, x, y, color, hp = 100, radius = BALL_RADIUS, speed = BASE_SPEED, isBoss = false, portrait = null }) {

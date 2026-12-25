@@ -1,39 +1,46 @@
-import {box,oval,path,burst,fill,shade,smooth,sat,TAU} from './paint.js?v=0.1.8';
+import {box,oval,path,burst,fill,shade,smooth,sat,TAU} from './paint.js?v=0.1.9';
 
 const ink='#192639', skin='#ffd5a0';
 export function soldier(ctx,x,y,aim,flash=0,scale=1) {
   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  const kick=sat(flash/.105);
-  oval(ctx,1,4,29,28,'#20334a28');
-  // The small helmet stays upright while the toy blaster turns.
-  oval(ctx,0,0,29,29,shade(ctx,-28,28,'#aab868','#4d6e50','#2f493f'),ink,2);
-  box(ctx,-17,13,34,12,5,'#324d38',ink,2);
+  const kick=sat(flash/.105), black='#070a10', edge='#414b5f';
+  oval(ctx,1,3,29,29,'#0e172939');
+  oval(ctx,0,0,29,29,shade(ctx,-29,29,'#374350','#10141e','#050911'),black,2);
+  // Matte helmet, padded headset, face covering and a short blue visor reflection.
+  box(ctx,-17,9,34,16,5,'#232a38',black,2);
   for(const f of [-1,1]){
-    box(ctx,f*10-6,15,12,9,2,'#859a60',ink,1.6);
-    box(ctx,f*10-5,16,10,3,1,'#acbb7b');
+    box(ctx,f*11-5,14,10,10,2,'#141923',black,1.4);
+    box(ctx,f*11-4,16,8,2,1,edge);
+    box(ctx,f*23-4,-8,8,18,3,'#313b4c',black,2);
+    box(ctx,f*23-2,-5,4,10,2,'#0d121a');
   }
-  oval(ctx,0,1,22,18,'#364936',ink,2);
-  box(ctx,-19,-4,38,19,8,'#f5bd80',ink,1.8);
-  box(ctx,-21,-5,42,16,6,ink);
+  oval(ctx,0,0,21,20,'#10151d',black,2);
+  path(ctx,[-13,8,0,5,13,8,7,16,0,19,-7,16],'#242a36',black,1.6);
+  for(let j=0;j<3;j++)box(ctx,-5+j,10+j*2.5,10-2*j,1.4,.7,'#080c11');
+  box(ctx,-22,-6,44,15,6,black,'#556277',1.25);
   for(const f of [-1,1]){
     const u=f*10;
-    box(ctx,u-8,-2.7,16,11,4,shade(ctx,-2,8,'#77e0e4','#22728a','#153c56'));
-    path(ctx,[u-6,4,u-2,-1,u+2,-1,u-3,5],'#e8ffffa8');
-    box(ctx,f*23-3,-6,6,13,2,'#82935e',ink,1.5);
+    box(ctx,u-8,-4,16,11,4,shade(ctx,-4,7,'#6de5fd','#1a6386','#0d263c'));
+    path(ctx,[u-6,3,u-2,-3,u+2,-3,u-3,4],'#c7ffffd9');
+    path(ctx,[u+1,5,u+5,0],null,'#4fb7d0',1.1);
   }
-  path(ctx,[-3,13,3,13],null,ink,1.7);
-  ctx.beginPath();ctx.moveTo(-25,-7);ctx.bezierCurveTo(-24,-36,23,-38,25,-7);ctx.closePath();
-  fill(ctx,shade(ctx,-29,-7,'#c0c688','#82985d','#577550'),ink,2.3);
-  path(ctx,[-21,-14,-16,-22,-9,-24,-12,-19,-9,-15],'#586c48');
-  path(ctx,[6,-25,16,-20,19,-13,14,-14,10,-19,5,-19],'#536b4c');
-  box(ctx,-27,-11,54,7,3,'#526a44',ink,1.8);
-  box(ctx,-23,-10,46,2,1,'#b9cc83');
-  burst(ctx,0,-17,6.5,5,'#ffdb76','#344834');
+  ctx.beginPath();ctx.moveTo(-25,-7);ctx.bezierCurveTo(-24,-37,23,-37,25,-7);ctx.closePath();
+  fill(ctx,shade(ctx,-29,-7,'#566071','#2a303c','#0e111a'),black,2);
+  path(ctx,[-21,-15,-17,-21,-11,-24],null,'#758197',1.7);
+  path(ctx,[20,-14,17,-19,11,-23,14,-17,13,-14],'#111822');
+  box(ctx,-26,-12,52,6,2,'#0a0f17',black,1.6);
+  box(ctx,-23,-11,46,1.6,.8,edge);
+  box(ctx,-8,-24,16,13,3,'#131821',black,1.3);
+  box(ctx,-5,-21,10,3,1,'#758195');
+  box(ctx,-3,-17,6,3,1,edge);
+  path(ctx,[22,5,18,13,10,15],null,black,2.6);
+  box(ctx,7,13,8,4,2,'#57667a',black,1);
   ctx.rotate(aim);ctx.translate(-kick*4,0);
-  box(ctx,16,-5,25,10,2,'#364761',ink,2);
-  box(ctx,18,-3.8,17,2.8,1,'#8496a7');
-  box(ctx,34,-6,8,12,2,'#f6ac43',ink,1.5);
-  oval(ctx,20,6,5.5,5,skin,ink,1.8);
+  box(ctx,16,-5,25,10,2,'#272d38',black,2);
+  box(ctx,18,-3.8,17,2.8,1,'#758297');
+  box(ctx,34,-6,8,12,2,'#171e2a',black,1.5);
+  box(ctx,38,-4,2.5,8,1,'#ffb84b');
+  oval(ctx,20,6,5.5,5,'#343d4c',black,1.8);
   if(kick){ctx.globalAlpha*=kick;burst(ctx,47,0,12,6,'#ffbd38','#e17f27');oval(ctx,47,0,5,4,'#fffadb');}
   ctx.restore();
 }
@@ -89,34 +96,42 @@ export function punch(ctx,e) {
   ctx.restore();
 }
 
-function mintCup(ctx,level) {
-  const dark='#154638', choco='#613427';
-  // Bent straw ends at the local origin, the pivot for each sip.
-  path(ctx,[0,0,13,-3,31,11,32,30],null,dark,6);
-  path(ctx,[0,0,13,-3,31,11,32,30],null,'#a1ffe6',3.2);
-  ctx.translate(32,15);
-  ctx.beginPath();ctx.moveTo(-17,0);ctx.lineTo(-13,32);ctx.quadraticCurveTo(-12,38,0,38);
-  ctx.quadraticCurveTo(12,38,13,32);ctx.lineTo(17,0);ctx.closePath();
-  fill(ctx,'#effffbd9',dark,2);
+function mintDrink(ctx,level) {
+  const dark='#104b53', choco='#62362d';
+  // The bent straw pivots at the portrait. The drink is a mint chocolate milk.
+  path(ctx,[0,0,14,-4,29,4,30,14],null,dark,5.5);
+  path(ctx,[0,0,14,-4,29,4,30,14],null,'#e6fffc',2.8);
+  ctx.translate(30,3);
+  ctx.beginPath();ctx.moveTo(-8,4);ctx.lineTo(-8,10);
+  ctx.bezierCurveTo(-8,15,-15,16,-15,23);
+  ctx.lineTo(-15,47);ctx.quadraticCurveTo(-15,51,-10,51);
+  ctx.lineTo(10,51);ctx.quadraticCurveTo(15,51,15,47);
+  ctx.lineTo(15,23);ctx.bezierCurveTo(15,16,8,15,8,10);
+  ctx.lineTo(8,4);ctx.closePath();
+  fill(ctx,'#ddfaf7',dark,2);
   ctx.save();ctx.clip();
-  const top=3+(1-level)*22;
-  box(ctx,-17,top,34,40,0,shade(ctx,top,38,'#b8ffe8','#54ddb2','#1ca784'));
-  for(let i=0;i<13;i++){
-    const x=-11+(i*7)%23,y=top+3+(i*11)%30;
-    box(ctx,x-1.7,y,3.8,3.4,1,choco);
-  }
-  path(ctx,[-16,1,-12,32,-9,33,-12,2],'#ffffffaa');
+  const top=11+29*(1-level);
+  box(ctx,-15,top,30,52-top,0,shade(ctx,top,51,'#a4f0e3','#6ddaca','#47b6b2'));
+  oval(ctx,0,top,15,1.7,'#c9fff4');
+  path(ctx,[-11,20,-12,47,-8,47,-8,18],'#ffffff7d');
+  path(ctx,[9,20,11,48,15,48,15,21],'#12647747');
+  box(ctx,-15,23,30,20,0,'#fffefa');
+  box(ctx,-15,40,30,3,0,'#19b8ad');
   ctx.restore();
-  oval(ctx,0,20,9,9,choco,'#fff4cd',1.4);
-  path(ctx,[-5,20,5,20,0,20,0,15,0,25],null,'#aeffe2',3);
-  oval(ctx,0,-1,16,8,'#f1fff0',dark,1.5);
-  for(const [x,y] of [[-10,-5],[0,-9],[9,-5]])oval(ctx,x,y,7,5,'#c8ffea');
-  for(const x of [-10,-2,8])box(ctx,x,-7+Math.sin(x)*3,4,4,1,choco);
-  box(ctx,-19,-2,38,6,3,'#7de2c2',dark,1.8);
-  oval(ctx,11,-13,4,7,'#42ab67',dark,1.2);
-  oval(ctx,16,-9,6,3,'#88ce70',dark,1.2);
-  box(ctx,10,11,9,17,4,skin,'#864839',1.4);
-  path(ctx,[11,17,17,17,11,17,11,22,17,22],null,'#be7458',1.2);
+  box(ctx,-10,1,20,6,2,'#17b9b5',dark,1.5);
+  for(let i=-7;i<=7;i+=3)box(ctx,i,2,1.2,3.5,.5,'#83eee4');
+  box(ctx,-8,7,16,5,1,'#ffffff');
+  // Chocolate squares, leaf and a healing cross on the white label.
+  ctx.save();ctx.translate(-3,33);ctx.rotate(-.25);
+  box(ctx,-8,-6,15,12,2,choco);
+  for(let j=0;j<2;j++)for(let i=0;i<2;i++)
+    box(ctx,-6.7+i*6.6,-4.8+j*5.2,5.5,4.3,1,'#9f5e42');
+  ctx.restore();
+  oval(ctx,2,27,3,4,'#1aaa79',dark,.9);
+  oval(ctx,6,29,4,2,'#8ade74',dark,.9);
+  box(ctx,3,32,9,3,1,'#028c86');box(ctx,6,29,3,9,1,'#028c86');
+  box(ctx,11,27,9,15,4,skin,'#864839',1.5);
+  path(ctx,[12,32,18,32,12,32,12,37,18,37],null,'#be7458',1.3);
 }
 
 export function drink(ctx,e) {
@@ -127,14 +142,14 @@ export function drink(ctx,e) {
   const sip=(1-Math.cos(sat((t-.24)/.48)*Math.PI*4))*.5;
   const side=c.x<1.5?1:c.x>8.5?-1:e.side;
   const x=c.x*60,y=c.y*60;
-  // Keep the cup in frame near a wall without moving the character.
+  // Keep the drink in frame near a wall without moving the character.
   const tilt=.12-lift*(.35+.22*sip)-smooth((y-525)/46)*1.27;
   ctx.save();ctx.globalAlpha*=smooth(t/.11)*(1-smooth((t-.83)/.17));
   ctx.translate(x-3,y-4);ctx.scale(side,1);
   ctx.translate((1-lift)*24,(1-lift)*13+sip);
   ctx.rotate(tilt);
   ctx.scale(1.12,1.12);
-  mintCup(ctx,1-smooth((t-.25)/.48));ctx.restore();
+  mintDrink(ctx,1-smooth((t-.25)/.48));ctx.restore();
   ctx.save();ctx.translate(x,y);
   for(let i=0;i<5;i++){
     const p=sat((t-.18-i*.088)/.4);

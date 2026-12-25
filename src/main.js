@@ -1,12 +1,12 @@
-import { Combat } from './engine/combat.js?v=0.1.8';
-import { Renderer } from './engine/renderer.js?v=0.1.8';
-import { resolveWallAndMovement } from './engine/physics.js?v=0.1.8';
-import { resolveCharacterCollisions } from './engine/collision.js?v=0.1.8';
-import { FIXED_STEP } from './engine/constants.js?v=0.1.8';
-import { createDuel } from './modes/duel.js?v=0.1.8';
-import { createTeam } from './modes/team.js?v=0.1.8';
-import { createBoss } from './modes/boss.js?v=0.1.8';
-import { bindMenu } from './ui/menu.js?v=0.1.8';
+import { Combat } from './engine/combat.js?v=0.1.9';
+import { Renderer } from './engine/renderer.js?v=0.1.9';
+import { resolveWallAndMovement } from './engine/physics.js?v=0.1.9';
+import { resolveCharacterCollisions } from './engine/collision.js?v=0.1.9';
+import { FIXED_STEP } from './engine/constants.js?v=0.1.9';
+import { createDuel } from './modes/duel.js?v=0.1.9';
+import { createTeam } from './modes/team.js?v=0.1.9';
+import { createBoss } from './modes/boss.js?v=0.1.9';
+import { bindMenu } from './ui/menu.js?v=0.1.9';
 const canvas = document.querySelector('#arena');
 const renderer = new Renderer(canvas);
 const state = { mode:'duel', characters:[], combat:new Combat(), running:false, finished:false, last:0, elapsed:0, accumulator:0, raf:0 };
@@ -70,7 +70,7 @@ function tick(now) {
     state.accumulator -= FIXED_STEP;
     state.elapsed += FIXED_STEP;
     resolveWallAndMovement(state.characters, FIXED_STEP);
-    resolveCharacterCollisions(state.characters);
+    resolveCharacterCollisions(state.characters,state.combat);
     state.combat.update(state.characters,FIXED_STEP);
     const livingTeams = new Set(state.characters.filter(c => c.alive).map(c => c.team));
     if (livingTeams.size <= 1) {

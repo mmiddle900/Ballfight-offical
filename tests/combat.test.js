@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveCharacterCollisions } from '../src/engine/collision.js';
 import { Combat } from '../src/engine/combat.js';
 import { Character } from '../src/characters/character.js';
 import { createDuel } from '../src/modes/duel.js';
@@ -38,7 +39,8 @@ test('stationary for three seconds, one unit per door, then exit on the same dia
    const guard=cs.at(-1),pos=exitPosition(i,1);
    close(guard.x,pos.x);close(guard.y,pos.y);
    assert.ok(guard.isSupport);assert.equal(guard.hp,100);
-   close(Math.hypot(guard.vx,guard.vy),8);
+   close(guard.radius,.375);close(guard.speed,7.65);
+   close(Math.hypot(guard.vx,guard.vy),7.65);
    guard.fireTimer=50;
    if(i<5)c.update(cs,.1);
  }
@@ -67,4 +69,54 @@ test('support fire interval and projectile crossing support before regular targe
  const d=new Combat();d.shots.push({x:1,y:5,vx:30,vy:0,team:1,hit:new Set()});a.isSupport=true;
  for(let i=0;i<20;i++)d.update([a,b],step);
  assert.equal(a.hp,95);assert.equal(b.hp,95);assert.equal(d.shots.length,0);
+});
+
+function deployedGuard() {
+  const cs=createDuel(),combat=new Combat();
+  combat.train(cs[0]);
+  combat.update(cs,ARRIVE+.4);
+  const guard=cs.find(c=>c.isSupport);
+  Object.assign(guard,{x:4,y:5,vx:7.65,vy:0});
+  return guard;
+}
+
+test('guard takes 50 once per enemy contact, including recontact after separation',()=>{
+  const guard=deployedGuard(), enemy=createDuel()[1], combat=new Combat();
+  Object.assign(enemy,{x:4.9,y:5,vx:-8,vy:0});
+  const pair=[guard,enemy];
+  resolveCharacterCollisions(pair,combat);
+  assert.equal(guard.hp,100); // 0.9 > 0.375 + 0.5
+  enemy.x=4.85;
+  resolveCharacterCollisions(pair,combat);
+  close(enemy.x-guard.x,.875);
+  close(guard.vx,-7.65); close(enemy.vx,8);
+  assert.equal(guard.hp,50);
+  for(let i=0;i<100;i++)resolveCharacterCollisions(pair,combat);
+  assert.equal(guard.hp,50);assert.equal(enemy.hp,2000);
+  assert.deepEqual(combat.effects.map(e=>e.text),['-50']);
+  enemy.x=7;resolveCharacterCollisions(pair,combat);
+  guard.vx=7.65;enemy.x=guard.x+.87;enemy.vx=-8;
+  resolveCharacterCollisions([enemy,guard],combat);
+  assert.equal(guard.hp,0);assert.equal(guard.alive,false);
+  assert.equal(enemy.hp,2000);assert.deepEqual(combat.effects.map(e=>e.text),['-50','-50']);
+});
+
+test('wall, teammate and inactive enemy contacts do not hurt guards',()=>{
+  const guard=deployedGuard(),[friend,opponent]=createDuel(),combat=new Combat();
+  guard.x=9.23;
+  guard.update(.1);close(guard.vx,-7.65);
+  Object.assign(friend,{x:guard.x-.81,y:guard.y,vx:8,vy:0});
+  Object.assign(opponent,{x:guard.x,y:guard.y,alive:false});
+  resolveCharacterCollisions([guard,friend,opponent],combat);
+  assert.equal(guard.hp,100);assert.equal(friend.hp,100);
+  assert.equal(combat.effects.length,0);close(Math.hypot(guard.vx,guard.vy),7.65);
+});
+
+test('repeated solver passes at a wall count a single impact',()=>{
+  const guard=deployedGuard(), enemy=createDuel()[1],combat=new Combat();
+  guard.x=guard.radius;
+  Object.assign(enemy,{x:guard.x+.5,y:5,vx:-8,vy:0});
+  resolveCharacterCollisions([guard,enemy],combat);
+  close(guard.x,.375);close(enemy.x,1.25);
+  assert.equal(guard.hp,50);assert.equal(combat.effects.length,1);
 });

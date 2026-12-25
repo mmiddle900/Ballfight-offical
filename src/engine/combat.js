@@ -1,5 +1,5 @@
-import { newTrain, advanceTrain } from './train.js?v=0.1.8';
-import { ARENA_SIZE } from './constants.js?v=0.1.8';
+import { newTrain, advanceTrain } from './train.js?v=0.1.9';
+import { ARENA_SIZE } from './constants.js?v=0.1.9';
 
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
 const nearest=(characters,c,range=Infinity)=>characters.filter(t=>t.alive && t.team!==c.team && Math.hypot(t.x-c.x,t.y-c.y)<=range+1e-8).sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];

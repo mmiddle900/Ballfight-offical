@@ -1,14 +1,14 @@
-import { ARENA_SIZE } from './constants.js?v=0.1.8';
-import { trainArt, track } from './train-art.js?v=0.1.8';
-import { box, oval, path, sat, smooth, TAU } from './paint.js?v=0.1.8';
-import { soldier, punch, drink } from './sprites.js?v=0.1.8';
+import { ARENA_SIZE } from './constants.js?v=0.1.9';
+import { trainArt, track } from './train-art.js?v=0.1.9';
+import { box, oval, path, sat, smooth, TAU } from './paint.js?v=0.1.9';
+import { soldier, punch, drink } from './sprites.js?v=0.1.9';
 
 const size=60*ARENA_SIZE;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 function drawBall(ctx,c) {
   const x=c.x*60,y=c.y*60,r=c.radius*60;
   if(c.isSupport){
-    soldier(ctx,x,y,c.aim??Math.atan2(c.vy,c.vx),c.flash);
+    soldier(ctx,x,y,c.aim??Math.atan2(c.vy,c.vx),c.flash,2*c.radius);
     return;
   }
   ctx.save();
@@ -29,7 +29,7 @@ function drawBall(ctx,c) {
 }
 function health(ctx,c) {
   const x=c.x*60,y=c.y*60,r=c.radius*60;
-  const w=c.isBoss?52:34, barY=y-r<10?y+r+4:y-r-9;
+  const w=c.isBoss?52:c.isSupport?26:34, barY=y-r<10?y+r+4:y-r-9;
   box(ctx,x-w/2-1,barY-1,w+2,6,3,'#263449');
   if(c.hp>0)box(ctx,x-w/2,barY,w*c.hp/c.maxHp,4,2,c.team===1?'#43e4b2':'#ff667c');
 }

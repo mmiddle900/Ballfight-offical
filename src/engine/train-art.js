@@ -1,7 +1,8 @@
+import { SUPPORT_RADIUS } from './constants.js?v=0.1.9';
 import { CARS, ARRIVE, PITCH, HALF, WAIT, ROUTE, carOffset, doorSide,
-         onRoute, exitPosition, boardingStep } from './train.js?v=0.1.8';
-import { oval,box,path,shade,fill,smooth,sat,burst } from './paint.js?v=0.1.8';
-import { soldier } from './sprites.js?v=0.1.8';
+         onRoute, exitPosition, boardingStep } from './train.js?v=0.1.9';
+import { oval,box,path,shade,fill,smooth,sat,burst } from './paint.js?v=0.1.9';
+import { soldier } from './sprites.js?v=0.1.9';
 
 const ink='#10263d', navy='#193f64', cream='#fffbec', trim='#f65431';
 const halfCar=PITCH*30-2.4;
@@ -133,8 +134,8 @@ export function trainArt(ctx,tr) {
     if(p<=0||p>=1)continue;
     const u=smooth(p),pos=exitPosition(i,u),x=pos.x*60,y=pos.y*60;
     const jump=Math.sin(p*Math.PI);
-    oval(ctx,x,y+13,17,7,'#20304033');
-    soldier(ctx,x,y-jump*9,doorSide(i)===1?-Math.PI*.75:Math.PI*.25,0,.3+.7*u+.12*jump);
+    oval(ctx,x,y+10,34*SUPPORT_RADIUS,14*SUPPORT_RADIUS,'#20304033');
+    soldier(ctx,x,y-jump*9,doorSide(i)===1?-Math.PI*.75:Math.PI*.25,0,2*SUPPORT_RADIUS*(.3+.7*u+.12*jump));
     if(p>.72)burst(ctx,x+18,y+19,5*jump,4,'#ffcc55');
   }
 }
